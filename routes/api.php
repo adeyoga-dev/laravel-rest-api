@@ -19,5 +19,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/hello', function () {
-    return response()->json(['message' => 'Hello, World!']);
+    $data = [
+        'message' => 'Hello, World!',
+    ];
+    return response()->json($data);
 });
