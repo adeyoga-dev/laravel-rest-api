@@ -1,0 +1,3 @@
+Spesifikasi standar untuk membuat API
+https://jsonapi.org/
+https://www.openapis.org/
