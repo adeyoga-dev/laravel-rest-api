@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
 use App\Models\Quote;
 use Illuminate\Http\Request;
@@ -14,9 +15,9 @@ class QuoteController extends Controller
         return QuoteResource::collection(Quote::paginate(5)); // Menggunakan QuoteResource untuk mengubah format output dengan pagination
     }
 
-    public function store(Request $request)
+    public function store(QuoteRequest $request)
     {
-        //
+        return QuoteResource::make(Quote::create($request->validated())); // Menggunakan QuoteResource untuk mengubah format output
     }
 
     public function show(Quote $quote) // route model binding versi 1
