@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class QuoteRequest extends FormRequest
 {
@@ -23,9 +24,23 @@ class QuoteRequest extends FormRequest
      */
     public function rules()
     {
-        return [
-            'text' => 'required|string|max:255',
-            'author' => 'required|string|max:10',
-        ];
+        //if create and if update
+        if ($this->isMethod('post')) {
+            return [
+                'text' => 'required|string|max:100|unique:quotes',
+                'author' => 'required|string|max:100',
+            ];
+        }
+        if ($this->isMethod('put') || $this->isMethod('patch')) {
+            return [
+                'text' => 'required|string|max:100|'.Rule::unique('quotes')->ignore($this->quote->id),
+                'author' => 'required|string|max:100',
+            ];
+        }
+
+        // return [
+        //     'text' => 'required|string|max:10|unique:quotes',
+        //     'author' => 'required|string|max:10',
+        // ];
     }
 }

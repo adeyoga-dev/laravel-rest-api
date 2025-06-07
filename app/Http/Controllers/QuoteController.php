@@ -15,8 +15,23 @@ class QuoteController extends Controller
         return QuoteResource::collection(Quote::paginate(5)); // Menggunakan QuoteResource untuk mengubah format output dengan pagination
     }
 
-    public function store(QuoteRequest $request)
+    // public function store(Request $request) //versi 1
+    public function store(QuoteRequest $request) //vers 2 best practice
     {
+        //versi 1
+        // $data = $request->validate([
+        //     'text' => 'required|string|max:100',
+        //     'author' => 'required|string|max:100',
+        // ]);
+
+        // Quote::create($data);
+
+        // return response()->json([
+        //     'message' => 'Quote created successfully',
+        //     'data' => $request->all(),
+        // ], 201);
+
+        //versi 2 best practice
         return QuoteResource::make(Quote::create($request->validated())); // Menggunakan QuoteResource untuk mengubah format output
     }
 
@@ -36,9 +51,33 @@ class QuoteController extends Controller
         return new QuoteResource($quote); // menggunakan QuoteResource untuk mengubah format output
     }
 
-    public function update(Request $request, Quote $quote)
+    // public function update(Request $request, $id) //versi 1
+    public function update(QuoteRequest $request, Quote $quote) //versi 2
     {
-        //
+        //versi 1
+        // $data = Quote::find($id);
+        // if (!$data) {
+        //     return response()->json(['message' => 'Quote not found'], 404);
+        // }
+
+        // $data->update($request->validate([
+        //     'text' => 'required|string|max:100',
+        //     'author' => 'required|string|max:100',
+        // ]));
+
+        // return response()->json([
+        //     'message' => 'Quote updated successfully',
+        //     'data' => $data,
+        // ]);
+
+        //versi 2 best practice
+        // $quote->update($request->validated()); // Menggunakan QuoteResource untuk mengubah format output
+        // return new QuoteResource($quote); // Menggunakan QuoteResource untuk mengubah format output
+
+        //versi 3
+        //jika tanpa memakai tap() akan ngembaliin nilau bolean dan bukan objek dari $quote
+        //jika pake tap() bisa melakukan update sembari mendapatkan objek $quote
+        return new QuoteResource(tap($quote)->update($request->validated()));
     }
 
     public function destroy(Quote $quote)
