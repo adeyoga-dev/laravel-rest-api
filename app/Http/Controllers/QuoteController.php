@@ -80,8 +80,28 @@ class QuoteController extends Controller
         return new QuoteResource(tap($quote)->update($request->validated()));
     }
 
-    public function destroy(Quote $quote)
+    // public function destroy($id) //versi 1
+    public function destroy(Quote $quote) //versi 2
     {
-        //
+        //versi 1
+        // $quote = Quote::find($id);
+        // if (!$quote) {
+        //     return response()->json(['message' => 'Quote not found'], 404);
+        // }
+
+        // $quote->delete();
+
+        // return response()->json(['message' => 'Quote deleted successfully'], 204);
+
+        //versi 2
+        $quote->delete(); // Menggunakan model binding untuk mendapatkan objek Quote
+        return response()->json(['message' => 'Quote deleted successfully'], 204);
+        // return response()->noContent(); // Mengembalikan respons tanpa konten (204 No Content)
+
+
+
+        //versi 3
+        // $quote = Quote::findOrFail($id)->delete(); // Menggunakan findOrFail untuk menangani jika tidak ditemukan
+
     }
 }

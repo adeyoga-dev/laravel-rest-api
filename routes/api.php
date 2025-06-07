@@ -28,3 +28,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 // Route::get('/quote/{id}', [QuoteController::class, 'show'])->name('quote.show');
 
 Route::apiResource('quote', QuoteController::class);
+// Route::delete('/quote/{quote}', [QuoteController::class, 'destroy']);
