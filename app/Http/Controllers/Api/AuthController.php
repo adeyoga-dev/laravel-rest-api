@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\LoginResource;
+use App\Http\Resources\RegisterResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -37,15 +39,7 @@ class AuthController extends Controller
 
     }
 
-    public function register(Request $request) {
-        //validate input
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|confirmed',
-            'password_confirmation' => 'required'
-        ]);
-
+    public function register(RegisterRequest $request) {
         //save user to user table
         $user = User::create([
             'name' => $request->name,
@@ -57,7 +51,7 @@ class AuthController extends Controller
         $token = $user->createToken('token')->plainTextToken;
 
         // Return resource
-        return new LoginResource([
+        return new RegisterResource([
             'user' => $user,
             'token' => $token
         ]);
@@ -69,8 +63,6 @@ class AuthController extends Controller
 
         //hapus semua token user apapun, Warning!!
         $request->user()->tokens()->delete();
-
-
 
         //response by no content
         return response()->noContent();
