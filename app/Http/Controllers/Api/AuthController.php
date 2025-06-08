@@ -3,39 +3,38 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginRequest;
+use App\Http\Resources\LoginResource;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
-    public function login(Request $request) {
-        // Validate request
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|max:20'
-        ]);
-
-        // Check if user exists
-        $user = User::where('email', $request->email)->first();
-
+    public function login(LoginRequest $request) {
         // Check if password is correct
-        if(!Hash::check($request->password, $user->password)) {
+        $credentials = $request->only('email', 'password'); //only untuk membuat array
+
+        if (Auth::attempt($credentials)) {
+            $user = User::where('email', $request->email)->first();
+
+            // Generate token
+            $token = $user->createToken('token')->plainTextToken;
+
+            // Return resource
+            return new LoginResource([
+                'user' => $user,
+                'token' => $token
+            ]);
+        } else {
             return response()->json([
-                'message' => 'Bad credentials'
+                'message' => 'Invalid credentials'
             ], 401);
         }
 
-        // Generate token
-        $token = $user->createToken('token')->plainTextToken;
 
-        // Return response
-        return response()->json([
-            // 'message' => 'Login success',
-            // 'user' => $user,
-            'token' => $token
-        ], 200);
     }
 
     public function register(Request $request) {
