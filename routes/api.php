@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('quote', QuoteController::class);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/file-upload', [AuthController::class, 'file']);
 });
 
 Route::post('/register', [AuthController::class, 'register']);
